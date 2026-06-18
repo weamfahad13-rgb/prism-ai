@@ -26,9 +26,6 @@ AI-powered productivity assistant that transforms raw content into professional 
 
 https://prism-ai-weam.vercel.app
 
-## Screenshots
-
-(Add screenshots here)
 
 ## Author
 
