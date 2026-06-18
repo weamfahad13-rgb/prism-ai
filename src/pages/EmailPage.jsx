@@ -14,7 +14,7 @@ function EmailPage({ goBack, goToEmailReport }) {
     setLoading(true);
 
     try {
-      const response = awaitfetch(`${API_URL}/api/generate-email`, {
+      const response = await fetch(`${API_URL}/api/generate-email`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
