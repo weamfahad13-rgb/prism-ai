@@ -17,19 +17,25 @@ const upload = multer({
 
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`;
 
-function handleGeminiLimit(data, res) {
+function sendUsageLimit(res) {
+  return res.status(429).json({
+    error: "USAGE_LIMIT_REACHED",
+    message:
+      "The free usage limit has been reached. Please try again later to continue using PRISM AI.",
+  });
+}
+
+function handleGeminiError(data, res) {
   if (
     data?.error?.status === "RESOURCE_EXHAUSTED" ||
-    data?.error?.code === 429
+    data?.error?.code === 429 ||
+    data?.error?.message?.toLowerCase().includes("quota") ||
+    data?.error?.message?.toLowerCase().includes("limit")
   ) {
-    return res.status(429).json({
-      error: "USAGE_LIMIT_REACHED",
-     message:
-  "The free analysis limit has been reached. Please try again later to continue using PRISM AI.",
-    });
+    return sendUsageLimit(res);
   }
 
-  return null;
+  return sendUsageLimit(res);
 }
 
 /* PDF ANALYSIS */
@@ -92,31 +98,19 @@ ${pdfText.slice(0, 8000)}
 
     if (!response.ok) {
       console.log("GEMINI PDF ERROR:", data);
-
-      if (handleGeminiLimit(data, res)) return;
-
-      return res.status(500).json({
-        error: "Gemini API error",
-        details: data,
-      });
+      return handleGeminiError(data, res);
     }
 
     const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
 
     if (!aiText) {
-      return res.status(500).json({
-        error: "Gemini returned empty response",
-      });
+      return sendUsageLimit(res);
     }
 
     res.json(JSON.parse(aiText));
   } catch (error) {
     console.error("PDF SERVER ERROR:", error);
-
-    res.status(500).json({
-      error: "Server error while analyzing PDF",
-      details: error.message,
-    });
+    return sendUsageLimit(res);
   }
 });
 
@@ -185,31 +179,19 @@ Return ONLY valid JSON in this exact structure:
 
     if (!response.ok) {
       console.log("GEMINI AUDIO ERROR:", data);
-
-      if (handleGeminiLimit(data, res)) return;
-
-      return res.status(500).json({
-        error: "Gemini audio API error",
-        details: data,
-      });
+      return handleGeminiError(data, res);
     }
 
     const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
 
     if (!aiText) {
-      return res.status(500).json({
-        error: "Gemini returned empty audio response",
-      });
+      return sendUsageLimit(res);
     }
 
     res.json(JSON.parse(aiText));
   } catch (error) {
     console.error("AUDIO SERVER ERROR:", error);
-
-    res.status(500).json({
-      error: "Server error while analyzing audio",
-      details: error.message,
-    });
+    return sendUsageLimit(res);
   }
 });
 
@@ -262,31 +244,19 @@ ${emailRequest.slice(0, 4000)}
 
     if (!response.ok) {
       console.log("GEMINI EMAIL ERROR:", data);
-
-      if (handleGeminiLimit(data, res)) return;
-
-      return res.status(500).json({
-        error: "Gemini email API error",
-        details: data,
-      });
+      return handleGeminiError(data, res);
     }
 
     const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
 
     if (!aiText) {
-      return res.status(500).json({
-        error: "Gemini returned empty email response",
-      });
+      return sendUsageLimit(res);
     }
 
     res.json(JSON.parse(aiText));
   } catch (error) {
     console.error("EMAIL SERVER ERROR:", error);
-
-    res.status(500).json({
-      error: "Server error while generating email",
-      details: error.message,
-    });
+    return sendUsageLimit(res);
   }
 });
 
@@ -351,33 +321,22 @@ Return ONLY valid JSON in this exact structure:
 
     if (!response.ok) {
       console.log("GEMINI CHART ERROR:", data);
-
-      if (handleGeminiLimit(data, res)) return;
-
-      return res.status(500).json({
-        error: "Gemini chart API error",
-        details: data,
-      });
+      return handleGeminiError(data, res);
     }
 
     const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
 
     if (!aiText) {
-      return res.status(500).json({
-        error: "Gemini returned empty chart response",
-      });
+      return sendUsageLimit(res);
     }
 
     res.json(JSON.parse(aiText));
   } catch (error) {
     console.error("CHART SERVER ERROR:", error);
-
-    res.status(500).json({
-      error: "Server error while analyzing chart",
-      details: error.message,
-    });
+    return sendUsageLimit(res);
   }
 });
+
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
