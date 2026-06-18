@@ -534,3 +534,163 @@ body{
     font-size:16px;
     font-weight:bold;
 }
+/* =========================
+   Mobile Portrait Responsive
+   Does not affect laptop layout
+========================= */
+
+@media (max-width: 768px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .home-page {
+    padding: 20px;
+  }
+
+  .hero-card {
+    width: 92vw;
+    height: auto;
+    min-height: 520px;
+    padding: 30px 18px;
+    transform: none;
+  }
+
+  .hero-title {
+    align-items: center;
+  }
+
+  .hero-title h1,
+  .hero-card h1 {
+    font-size: 42px;
+    letter-spacing: 14px;
+    text-align: center;
+  }
+
+  .hero-title p,
+  .hero-card p {
+    font-size: 12px;
+    text-align: center;
+    margin: 8px 0 24px;
+  }
+
+  .prism-icon {
+    width: 190px;
+    height: 190px;
+    margin-bottom: 26px;
+  }
+
+  .primary-button {
+    padding: 14px 42px;
+    font-size: 16px;
+  }
+
+  .services-page {
+    min-height: 100vh;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px 14px;
+    overflow-y: auto;
+  }
+
+  .left-column,
+  .output-column {
+    width: 100%;
+    align-items: center;
+  }
+
+  .left-column button,
+  .output-column p {
+    width: 240px;
+    height: 42px;
+  }
+
+  .center-column {
+    width: 100%;
+    height: auto;
+  }
+
+  .center-column img {
+    width: 260px;
+    max-width: 90vw;
+  }
+
+  .pdf-page {
+    padding: 90px 16px 30px;
+  }
+
+  .pdf-back-button,
+  .report-back-button {
+    top: 20px;
+    left: 20px;
+    width: 100px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .pdf-upload-box,
+  .email-request-box {
+    width: 92vw;
+    max-width: 360px;
+  }
+
+  .generate-report-button,
+  .generate-transcript-button,
+  .generate-email-button {
+    width: 92vw;
+    max-width: 320px;
+    height: 54px;
+    font-size: 20px;
+  }
+
+  .report-page {
+    padding: 85px 16px 32px;
+  }
+
+  .report-title {
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .report-cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    margin-bottom: 28px;
+  }
+
+  .report-card {
+    width: 92vw;
+    max-width: 380px;
+    height: auto;
+    min-height: 255px;
+    padding: 22px;
+  }
+
+  .report-card h2 {
+    font-size: 24px;
+  }
+
+  .summary-text,
+  .meeting-text,
+  .key-points-list {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .report-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .report-actions button {
+    width: 92vw;
+    max-width: 320px;
+    height: 54px;
+    font-size: 20px;
+  }
+}
